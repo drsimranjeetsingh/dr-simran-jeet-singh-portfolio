@@ -28,35 +28,37 @@ export default function BeforeAfterSlider({
         setIsDragging(true);
     };
 
-    const handleMouseUp = () => {
-        setIsDragging(false);
-    };
-
-    const handleMove = (e: MouseEvent | TouchEvent) => {
-        if (!isDragging || !containerRef.current) return;
-
-        const rect = containerRef.current.getBoundingClientRect();
-        const x =
-            (e instanceof TouchEvent ? e.touches[0].clientX : e.clientX) - rect.left;
-
-        const percent = Math.max(0, Math.min(100, (x / rect.width) * 100));
-        setSliderPosition(percent);
-    };
-
     useEffect(() => {
-        if (isDragging) {
-            window.addEventListener("mousemove", handleMove);
-            window.addEventListener("touchmove", handleMove);
-            window.addEventListener("mouseup", handleMouseUp);
-            window.addEventListener("touchend", handleMouseUp);
+        if (!isDragging) return;
 
-            return () => {
-                window.removeEventListener("mousemove", handleMove);
-                window.removeEventListener("touchmove", handleMove);
-                window.removeEventListener("mouseup", handleMouseUp);
-                window.removeEventListener("touchend", handleMouseUp);
-            };
-        }
+        const handleMove = (e: MouseEvent | TouchEvent) => {
+            if (!containerRef.current) return;
+
+            const rect = containerRef.current.getBoundingClientRect();
+            // Desktop Safari and Firefox don't define TouchEvent, so
+            // `instanceof TouchEvent` would throw there; check for `touches` instead.
+            const clientX = "touches" in e ? e.touches[0].clientX : e.clientX;
+            const x = clientX - rect.left;
+
+            const percent = Math.max(0, Math.min(100, (x / rect.width) * 100));
+            setSliderPosition(percent);
+        };
+
+        const stopDragging = () => {
+            setIsDragging(false);
+        };
+
+        window.addEventListener("mousemove", handleMove);
+        window.addEventListener("touchmove", handleMove);
+        window.addEventListener("mouseup", stopDragging);
+        window.addEventListener("touchend", stopDragging);
+
+        return () => {
+            window.removeEventListener("mousemove", handleMove);
+            window.removeEventListener("touchmove", handleMove);
+            window.removeEventListener("mouseup", stopDragging);
+            window.removeEventListener("touchend", stopDragging);
+        };
     }, [isDragging]);
 
     const handleContainerClick = (e: React.MouseEvent<HTMLDivElement>) => {

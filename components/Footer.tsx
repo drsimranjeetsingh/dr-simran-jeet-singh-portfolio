@@ -52,6 +52,7 @@ export default function Footer() {
                                 { name: "Expertise", href: "#expertise" },
                                 { name: "Cases", href: "#cases" },
                                 { name: "Testimonials", href: "#testimonials" },
+                                { name: "Clinic", href: "#clinic" },
                                 { name: "Contact", href: "#contact" },
                             ].map((link) => (
                                 <li key={link.href} className={link.name === "Contact" ? "hidden sm:block" : ""}>

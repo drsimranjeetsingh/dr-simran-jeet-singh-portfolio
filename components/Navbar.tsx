@@ -12,6 +12,7 @@ export default function Navbar() {
         { href: "#expertise", label: "Expertise" },
         { href: "#cases", label: "Cases" },
         { href: "#testimonials", label: "Testimonials" },
+        { href: "#clinic", label: "Clinic" },
         { href: "#contact", label: "Contact" },
     ];
 
@@ -28,7 +29,7 @@ export default function Navbar() {
                 </a>
 
                 {/* Desktop Navigation Links */}
-                <div className="hidden md:flex gap-8 text-sm font-medium">
+                <div className="hidden md:flex md:gap-5 lg:gap-8 text-sm font-medium">
                     {navLinks.map((link) => (
                         <a
                             key={link.href}

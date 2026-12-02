@@ -47,7 +47,7 @@ export default function NotFound() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="text-lg text-neutral-600 mb-10 leading-relaxed"
           >
-            We can't seem to find the page you're looking for. It might have been moved, or perhaps it's just a little cavity in our system. Don't worry, your smile is safe with us!
+            We can&apos;t seem to find the page you&apos;re looking for. It might have been moved, or perhaps it&apos;s just a little cavity in our system. Don&apos;t worry, your smile is safe with us!
           </motion.p>
 
           <motion.div
