@@ -11,20 +11,25 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-h1 {
-  @apply text-4xl md:text-6xl font-semibold tracking-tight text-neutral-900;
-}
+/* Element defaults sit in the base layer so utility classes on an element
+   (e.g. <p className="text-sm text-blue-600">) can override them. Unlayered
+   rules here would beat every Tailwind utility. */
+@layer base {
+  h1 {
+    @apply text-4xl md:text-6xl font-semibold tracking-tight text-neutral-900;
+  }
 
-h2 {
-  @apply text-3xl md:text-4xl font-semibold tracking-tight text-neutral-900;
-}
+  h2 {
+    @apply text-3xl md:text-4xl font-semibold tracking-tight text-neutral-900;
+  }
 
-h3 {
-  @apply text-neutral-900;
-}
+  h3 {
+    @apply text-neutral-900;
+  }
 
-p {
-  @apply text-base md:text-lg leading-relaxed text-neutral-600;
+  p {
+    @apply text-base md:text-lg leading-relaxed text-neutral-600;
+  }
 }
 
 :root {

@@ -21,15 +21,18 @@ export const metadata: Metadata = {
     template: "%s | Dr. Simran Jeet Singh",
   },
   description:
-    "Consulting aesthetic dentist in Gandhinagar & Ahmedabad. Smile design, veneers, teeth whitening, and cosmetic dentistry with ethical, evidence-based care.",
+    "Dr. Simran Jeet Singh, aesthetic dentist at SJ Dental Care, Kudasan, Gandhinagar. Smile design, veneers, whitening and family dental care, open every day.",
   keywords: [
     "Dr. Simran Jeet Singh",
+    "SJ Dental Care",
+    "Dentist in Kudasan",
     "Aesthetic dentist",
     "Cosmetic dentist",
     "Smile design",
     "Teeth whitening",
     "Veneers",
     "Gandhinagar dentist",
+    "Dental clinic in Gandhinagar",
     "Ahmedabad dentist",
   ],
   authors: [{ name: "Dr. Simran Jeet Singh" }],
@@ -69,6 +72,7 @@ export const metadata: Metadata = {
 };
 
 import SmoothScroll from "@/components/SmoothScroll";
+import { clinicJsonLd, toJsonLdString } from "@/lib/clinic";
 
 export default function RootLayout({
   children,
@@ -87,15 +91,7 @@ export default function RootLayout({
         </SmoothScroll>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "MedicalBusiness",
-              name: "Dr. Simran Jeet Singh",
-              areaServed: ["Gandhinagar", "Ahmedabad"],
-              medicalSpecialty: "Aesthetic Dentistry",
-            }),
-          }}
+          dangerouslySetInnerHTML={{ __html: toJsonLdString(clinicJsonLd()) }}
         />
       </body>
     </html>

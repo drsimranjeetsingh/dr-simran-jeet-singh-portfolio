@@ -50,7 +50,7 @@ export default function CasesPage() {
                             Ready to Transform Your Smile?
                         </h3>
                         <p className="text-neutral-600 mb-8 max-w-2xl mx-auto">
-                            Book your consultation today and let's create your perfect smile.
+                            Book your consultation today and let&apos;s create your perfect smile.
                         </p>
                         <a
                             href="#contact"
