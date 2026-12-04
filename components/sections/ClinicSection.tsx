@@ -93,10 +93,10 @@ export default function ClinicSection() {
                         Your Dental Clinic in{" "}
                         <span className="text-blue-600">{clinic.address.city}</span>
                     </h2>
-                    <p className="mx-auto max-w-2xl text-lg text-neutral-600">
-                        Visit {clinic.name || "our clinic"} in {locality} for family and
-                        aesthetic dentistry, with Dr. Simran also consulting across Ahmedabad.
-                        Call to book your visit, or get directions below.
+                    <p className="mx-auto max-w-2xl text-balance text-lg text-neutral-600">
+                        Get painless treatment with advanced technology at{" "}
+                        {clinic.name || "our clinic"} in {locality}. Complete dental care for
+                        your entire family.
                     </p>
                 </div>
 
