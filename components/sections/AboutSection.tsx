@@ -1,6 +1,5 @@
 import Container from "@/components/Container";
 import Section from "@/components/Section";
-import doctor from "@/content/doctor.json";
 
 export const metadata = {
     title:

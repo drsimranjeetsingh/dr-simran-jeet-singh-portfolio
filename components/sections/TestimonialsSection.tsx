@@ -138,13 +138,13 @@ export default function TestimonialsSection() {
                                                         <div className="p-5 md:p-6 flex flex-col bg-white h-full relative">
                                                             {/* Large subtle quote icon in background */}
                                                             <div className="absolute bottom-4 right-4 text-blue-50 opacity-40 font-serif text-8xl pointer-events-none select-none">
-                                                                "
+                                                                &quot;
                                                             </div>
                                                             <div className="relative z-10 h-full flex flex-col">
                                                                 <div className="mb-3 inline-flex self-start items-center rounded-full bg-blue-50/80 px-2.5 py-1 text-[10px] md:text-[11px] font-bold text-blue-600 uppercase tracking-wider shadow-sm border border-blue-100/50">
                                                                     {item.tag}
                                                                 </div>
-                                                                <p className="text-neutral-600 font-medium text-[13px] md:text-sm leading-relaxed line-clamp-[8] italic w-full pr-2 mt-2">
+                                                                <p className="text-neutral-600 font-medium text-[15px] md:text-base leading-relaxed line-clamp-[8] italic w-full pr-2 mt-2">
                                                                     {item.text}
                                                                 </p>
                                                             </div>

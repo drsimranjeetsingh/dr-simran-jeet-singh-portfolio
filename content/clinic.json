@@ -1,0 +1,31 @@
+{
+  "name": "SJ Dental Care",
+  "tagline": "Your Smile, Our Priority",
+  "description": "SJ Dental Care in Kudasan, Gandhinagar, led by Dr. Simran Jeet Singh. Family and aesthetic dental care including smile design, veneers, teeth whitening, root canal treatment, implants, aligners and pediatric dentistry. Open every day, with on-call emergency services.",
+  "address": {
+    "street": "Shop 104, Harigold Apartment",
+    "area": "Kudasan",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "postalCode": "382419",
+    "country": "IN"
+  },
+  "phone": "+917777941810",
+  "phoneDisplay": "+91 77779 41810",
+  "email": "sjsingh201@gmail.com",
+  "mapsUrl": "https://share.google/S4LxRmyO4mJ7NBtfX",
+  "geo": {
+    "latitude": null,
+    "longitude": null
+  },
+  "hours": [
+    {
+      "label": "Every day",
+      "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "09:00",
+      "closes": "20:00"
+    }
+  ],
+  "hoursNote": "On-call emergency services available",
+  "areasServed": ["Gandhinagar", "Ahmedabad"]
+}

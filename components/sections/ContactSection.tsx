@@ -3,6 +3,7 @@
 import { useState, useRef } from "react";
 import Container from "@/components/Container";
 import Section from "@/components/Section";
+import { contactPhones } from "@/lib/phones";
 
 export default function ContactPage() {
     const [loading, setLoading] = useState(false);
@@ -33,7 +34,7 @@ export default function ContactPage() {
             } else {
                 alert("Something went wrong. Please try again.");
             }
-        } catch (error) {
+        } catch {
             alert("Something went wrong. Please try again.");
         } finally {
             setLoading(false);
@@ -49,10 +50,10 @@ export default function ContactPage() {
                         Next Step
                     </p>
                     <h2 className="text-4xl md:text-5xl font-bold mb-6 text-neutral-900">
-                        Let's Transform Your <span className="text-blue-600">Smile</span>
+                        Let&apos;s Transform Your <span className="text-blue-600">Smile</span>
                     </h2>
                     <p className="text-lg text-neutral-600 max-w-2xl mx-auto">
-                        Ready to start your smile journey? Reach out and let's discuss your smile goals.
+                        Ready to start your smile journey? Reach out and let&apos;s discuss your smile goals.
                     </p>
                 </div>
 
@@ -63,7 +64,7 @@ export default function ContactPage() {
                             Get In Touch
                         </h3>
                         <p className="text-neutral-600 mb-10 leading-relaxed max-w-md">
-                            Whether you're looking for a consultation, have a question, or are ready to transform your smile—I'd love to hear from you.
+                            Whether you&apos;re looking for a consultation, have a question, or are ready to transform your smile—I&apos;d love to hear from you.
                         </p>
 
                         <div className="space-y-8">
@@ -74,7 +75,11 @@ export default function ContactPage() {
                                 </div>
                                 <div>
                                     <h4 className="text-xs font-bold text-neutral-400 mb-1 uppercase tracking-widest">Phone</h4>
-                                    <a href="tel:+919081237115" className="text-lg font-semibold text-neutral-900 hover:text-blue-600 transition-colors">+91 9081237115</a>
+                                    {contactPhones.map((phone) => (
+                                        <div key={phone.number}>
+                                            <a href={`tel:${phone.number}`} className="text-lg font-semibold text-neutral-900 hover:text-blue-600 transition-colors">{phone.display}</a>
+                                        </div>
+                                    ))}
                                 </div>
                             </div>
 
@@ -145,7 +150,7 @@ export default function ContactPage() {
                                 Send a Message
                             </h3>
                             <p className="text-neutral-500 text-sm mb-8 relative z-10">
-                                Fill out the form below and we'll get back to you promptly.
+                                Fill out the form below and we&apos;ll get back to you promptly.
                             </p>
 
                             {success ? (
