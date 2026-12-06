@@ -4,6 +4,8 @@ import { useState, useRef } from "react";
 import Container from "@/components/Container";
 import Section from "@/components/Section";
 import { contactPhones } from "@/lib/phones";
+import { displayName, locality, mapsPageUrl } from "@/lib/clinic";
+import doctor from "@/content/doctor.json";
 
 export default function ContactPage() {
     const [loading, setLoading] = useState(false);
@@ -90,7 +92,7 @@ export default function ContactPage() {
                                 </div>
                                 <div>
                                     <h4 className="text-xs font-bold text-neutral-400 mb-1 uppercase tracking-widest">Email</h4>
-                                    <a href="mailto:sjsingh201@gmail.com" className="text-lg font-semibold text-neutral-900 hover:text-blue-600 transition-colors">sjsingh201@gmail.com</a>
+                                    <a href={`mailto:${doctor.email}`} className="text-lg font-semibold text-neutral-900 hover:text-blue-600 transition-colors break-all">{doctor.email}</a>
                                 </div>
                             </div>
 
@@ -101,7 +103,8 @@ export default function ContactPage() {
                                 </div>
                                 <div>
                                     <h4 className="text-xs font-bold text-neutral-400 mb-1 uppercase tracking-widest">Location</h4>
-                                    <a href="https://maps.google.com/?q=Gandhinagar,+Ahmedabad" target="_blank" rel="noopener noreferrer" className="text-lg font-semibold text-neutral-900 hover:text-blue-600 transition-colors">Ahmedabad, Gandhinagar</a>
+                                    <a href={mapsPageUrl} target="_blank" rel="noopener noreferrer" className="text-lg font-semibold text-neutral-900 hover:text-blue-600 transition-colors">{displayName}, {locality}</a>
+                                    <p className="text-sm text-neutral-500 mt-0.5">Also consulting across Ahmedabad</p>
                                 </div>
                             </div>
                         </div>

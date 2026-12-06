@@ -6,6 +6,9 @@ import Section from "@/components/Section";
 import Button from "@/components/Button";
 import doctor from "@/content/doctor.json";
 import Image from "next/image";
+import { Icon } from "@/components/clinic/icons";
+import { clinic, locality } from "@/lib/clinic";
+import { CLINIC_PATH } from "@/lib/site";
 
 export default function HeroSection() {
     const highlights = [
@@ -104,6 +107,19 @@ export default function HeroSection() {
                                 Book Consultation
                             </Button>
                         </motion.div>
+
+                        {/* Clinic page link */}
+                        <motion.a
+                            href={CLINIC_PATH}
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6, delay: 0.7 }}
+                            className="group mt-6 inline-flex items-center gap-2 text-sm font-medium text-neutral-600 transition-colors hover:text-blue-600"
+                        >
+                            <Icon name="pin" className="h-4 w-4 text-blue-600" strokeWidth={2} />
+                            Visit {clinic.name}, {locality}
+                            <Icon name="arrowRight" className="h-4 w-4 transition-transform group-hover:translate-x-1" strokeWidth={2} />
+                        </motion.a>
                     </motion.div>
 
                     {/* Right Image */}
