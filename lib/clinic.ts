@@ -1,13 +1,5 @@
 import clinicData from "@/content/clinic.json";
 import doctor from "@/content/doctor.json";
-import services from "@/content/services.json";
-
-export const SITE_URL = "https://drsimranjeetsingh.com";
-
-const SOCIAL_PROFILES = [
-    "https://www.youtube.com/@drsimranjeetsingh",
-    "https://www.instagram.com/dr.sj_singh/",
-];
 
 export type OpeningHours = {
     /** Shown on the page, e.g. "Mon – Sat". Repeat a label for split shifts. */
@@ -37,13 +29,26 @@ export type Clinic = {
     /** International format without spaces, used for tel: links. */
     phone: string;
     phoneDisplay: string;
-    email: string;
     /** The clinic's Google listing / Maps share link. Used for "Open in Maps". */
     mapsUrl: string;
     geo: { latitude: number | null; longitude: number | null };
     hours: OpeningHours[];
     /** Short line shown under the hours, e.g. emergency availability. Leave empty to hide. */
     hoursNote: string;
+    /** Square logo (path under public/), used by Google. Leave empty if none. */
+    logo: string;
+    /** Clinic photos (paths under public/), shown on the clinic page. The first is the largest. */
+    photos: {
+        src: string;
+        width: number;
+        height: number;
+        /** Short label shown on the photo. */
+        caption: string;
+        /** Describes the photo for screen readers and Google Images. */
+        alt: string;
+        /** Which part stays visible when the photo is cropped, as CSS object-position, e.g. "50% 62%". */
+        position?: string;
+    }[];
     /** Cities or localities patients come from. */
     areasServed: string[];
 };
@@ -69,8 +74,11 @@ export function addressLines(): string[] {
     return [street, area, lastLine].filter(Boolean);
 }
 
+/** Full address on one line, e.g. "Shop 104, Harigold Apartment, Kudasan, Gandhinagar, Gujarat 382419". */
+export const addressOneLine = addressLines().join(", ");
+
 const { latitude, longitude } = clinic.geo;
-const hasGeo = typeof latitude === "number" && typeof longitude === "number";
+export const hasGeo = typeof latitude === "number" && typeof longitude === "number";
 
 // Coordinates pin the exact spot; otherwise let Google search for the address.
 const mapTarget = hasGeo
@@ -120,66 +128,7 @@ export function hoursRows(): { label: string; times: string[] }[] {
     return [...rows].map(([label, times]) => ({ label, times }));
 }
 
-function withoutEmpty<T extends Record<string, unknown>>(obj: T): Partial<T> {
-    return Object.fromEntries(
-        Object.entries(obj).filter(([, v]) => v !== "" && v != null)
-    ) as Partial<T>;
-}
-
-/** schema.org Dentist data for Google's local results. Empty fields are left out. */
-export function clinicJsonLd(): Record<string, unknown> {
-    const a = clinic.address;
-    const data: Record<string, unknown> = {
-        "@context": "https://schema.org",
-        "@type": "Dentist",
-        "@id": `${SITE_URL}/#clinic`,
-        name: displayName,
-        description: clinic.description,
-        url: SITE_URL,
-        image: `${SITE_URL}/images/profile/profile.webp`,
-        telephone: clinic.phone,
-        email: clinic.email,
-        medicalSpecialty: "https://schema.org/Dentistry",
-        address: withoutEmpty({
-            "@type": "PostalAddress",
-            streetAddress: [a.street, a.area].filter(Boolean).join(", "),
-            addressLocality: a.city,
-            addressRegion: a.state,
-            postalCode: a.postalCode,
-            addressCountry: a.country,
-        }),
-        areaServed: clinic.areasServed.map((name) => ({ "@type": "City", name })),
-        employee: {
-            "@type": "Person",
-            name: doctor.name,
-            jobTitle: doctor.title,
-            telephone: doctor.phone,
-        },
-        sameAs: SOCIAL_PROFILES,
-        hasOfferCatalog: {
-            "@type": "OfferCatalog",
-            name: "Dental Services",
-            itemListElement: services.map((s) => ({
-                "@type": "Offer",
-                itemOffered: { "@type": "Service", name: s.title, description: s.seoDescription },
-            })),
-        },
-    };
-
-    if (hasGeo) data.geo = { "@type": "GeoCoordinates", latitude, longitude };
-    if (clinic.mapsUrl) data.hasMap = clinic.mapsUrl;
-    if (clinic.hours.length) {
-        data.openingHoursSpecification = clinic.hours.map((h) => ({
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: h.days,
-            opens: h.opens,
-            closes: h.closes,
-        }));
-    }
-    return data;
-}
-
-/** JSON for a <script type="application/ld+json">, with "<" escaped so content can't close the tag. */
-export function toJsonLdString(data: unknown): string {
-    return JSON.stringify(data).replace(/</g, "\\u003c");
-}
+/** Opening hours as one short line, e.g. "Every day, 9:00 AM – 8:00 PM". */
+export const hoursText = hoursRows()
+    .map((row) => `${row.label}, ${row.times.join(" & ")}`)
+    .join("; ");

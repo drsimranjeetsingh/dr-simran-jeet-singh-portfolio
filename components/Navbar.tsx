@@ -1,20 +1,29 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import Container from "./Container";
+import { CLINIC_PATH } from "@/lib/site";
+
+// Section links start with "/" so they also work from other pages (e.g. the clinic page).
+// Plain <a> tags: a full page load keeps smooth scrolling in step with the new page.
+const navLinks = [
+    { href: "/#home", label: "Home" },
+    { href: "/#about", label: "About" },
+    { href: "/#expertise", label: "Expertise" },
+    { href: "/#cases", label: "Cases" },
+    { href: "/#testimonials", label: "Testimonials" },
+    { href: CLINIC_PATH, label: "Clinic" },
+    { href: "/#contact", label: "Contact" },
+];
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
-
-    const navLinks = [
-        { href: "#home", label: "Home" },
-        { href: "#about", label: "About" },
-        { href: "#expertise", label: "Expertise" },
-        { href: "#cases", label: "Cases" },
-        { href: "#testimonials", label: "Testimonials" },
-        { href: "#clinic", label: "Clinic" },
-        { href: "#contact", label: "Contact" },
-    ];
+    const pathname = usePathname();
+    const linkState = (href: string) =>
+        href === pathname
+            ? { className: "text-blue-600", "aria-current": "page" as const }
+            : { className: "text-neutral-700" };
 
     return (
         <nav className="py-3 border-b border-neutral-200 bg-white sticky top-0 z-50">
@@ -22,7 +31,7 @@ export default function Navbar() {
 
                 {/* Logo / Brand */}
                 <a
-                    href="#home"
+                    href="/#home"
                     className="text-lg font-semibold tracking-tight text-neutral-900"
                 >
                     Dr. Simran Jeet Singh
@@ -30,15 +39,19 @@ export default function Navbar() {
 
                 {/* Desktop Navigation Links */}
                 <div className="hidden md:flex md:gap-5 lg:gap-8 text-sm font-medium">
-                    {navLinks.map((link) => (
-                        <a
-                            key={link.href}
-                            href={link.href}
-                            className="text-neutral-700 hover:text-blue-600 transition-colors"
-                        >
-                            {link.label}
-                        </a>
-                    ))}
+                    {navLinks.map((link) => {
+                        const { className, ...state } = linkState(link.href);
+                        return (
+                            <a
+                                key={link.href}
+                                href={link.href}
+                                {...state}
+                                className={`${className} hover:text-blue-600 transition-colors`}
+                            >
+                                {link.label}
+                            </a>
+                        );
+                    })}
                 </div>
 
                 {/* Mobile Menu Button */}
@@ -66,16 +79,20 @@ export default function Navbar() {
             {isOpen && (
                 <div className="md:hidden border-t border-neutral-200 mt-4 pt-4">
                     <Container className="flex flex-col gap-4">
-                        {navLinks.map((link) => (
-                            <a
-                                key={link.href}
-                                href={link.href}
-                                className="text-neutral-700 hover:text-blue-600 transition-colors py-2 font-medium"
-                                onClick={() => setIsOpen(false)}
-                            >
-                                {link.label}
-                            </a>
-                        ))}
+                        {navLinks.map((link) => {
+                            const { className, ...state } = linkState(link.href);
+                            return (
+                                <a
+                                    key={link.href}
+                                    href={link.href}
+                                    {...state}
+                                    className={`${className} hover:text-blue-600 transition-colors py-2 font-medium`}
+                                    onClick={() => setIsOpen(false)}
+                                >
+                                    {link.label}
+                                </a>
+                            );
+                        })}
                     </Container>
                 </div>
             )}
