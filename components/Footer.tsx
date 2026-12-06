@@ -1,4 +1,6 @@
 import Container from "@/components/Container";
+import { addressOneLine, clinic, displayName } from "@/lib/clinic";
+import { CLINIC_PATH } from "@/lib/site";
 
 export default function Footer() {
     const currentYear = new Date().getFullYear();
@@ -47,13 +49,13 @@ export default function Footer() {
                     <div>
                         <ul className="flex flex-wrap justify-center md:justify-end gap-x-6 gap-y-3 text-sm font-medium">
                             {[
-                                { name: "Home", href: "#home" },
-                                { name: "About", href: "#about" },
-                                { name: "Expertise", href: "#expertise" },
-                                { name: "Cases", href: "#cases" },
-                                { name: "Testimonials", href: "#testimonials" },
-                                { name: "Clinic", href: "#clinic" },
-                                { name: "Contact", href: "#contact" },
+                                { name: "Home", href: "/#home" },
+                                { name: "About", href: "/#about" },
+                                { name: "Expertise", href: "/#expertise" },
+                                { name: "Cases", href: "/#cases" },
+                                { name: "Testimonials", href: "/#testimonials" },
+                                { name: "Clinic", href: CLINIC_PATH },
+                                { name: "Contact", href: "/#contact" },
                             ].map((link) => (
                                 <li key={link.href} className={link.name === "Contact" ? "hidden sm:block" : ""}>
                                     <a href={link.href} className="text-neutral-600 hover:text-blue-600 transition-colors">
@@ -64,6 +66,19 @@ export default function Footer() {
                         </ul>
                     </div>
                 </div>
+
+                {/* Clinic name, address and phone, matching the Google listing (helps local search) */}
+                <address className="not-italic text-center md:text-left text-sm leading-relaxed text-neutral-600">
+                    <a href={CLINIC_PATH} className="font-semibold text-neutral-800 hover:text-blue-600 transition-colors">
+                        {displayName}
+                    </a>
+                    <span className="text-neutral-400"> · </span>
+                    {addressOneLine}
+                    <span className="text-neutral-400"> · </span>
+                    <a href={`tel:${clinic.phone}`} className="whitespace-nowrap hover:text-blue-600 transition-colors">
+                        {clinic.phoneDisplay}
+                    </a>
+                </address>
 
                 {/* Bottom Divider & Copyright */}
                 <div className="pt-6 mt-6 border-t border-blue-200/60 flex flex-col md:flex-row items-center justify-between gap-4">

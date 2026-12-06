@@ -45,6 +45,14 @@ body {
   --font-mono: var(--font-geist-mono);
 }
 
+/* Room under the footer for the phone call bar, on pages that show it
+   (components/clinic/MobileActionBar.tsx). */
+@media (max-width: 767px) {
+  body:has(.mobile-action-bar) {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+}
+
 /* Testimonials rotating ring */
 @keyframes testimonial-rotate {
   from {

@@ -28,9 +28,9 @@ export default function LoadingScreen({ autoHideMs }: LoadingScreenProps): React
                 <div className="absolute w-28 h-28 border-4 border-blue-100 rounded-full animate-ping opacity-60"></div>
                 <div className="absolute w-24 h-24 border-[3px] border-blue-100 border-t-blue-600 rounded-full animate-spin"></div>
                 <img
-                    src="/favicon.ico"
-                    alt="Dr. Simran Jeet Singh"
-                    className="w-10 h-10 object-contain z-10"
+                    src="/images/logo/sj-dental-care-logo.svg"
+                    alt="SJ Dental Care"
+                    className="w-14 h-14 object-contain z-10"
                 />
             </div>
             <p className="mt-8 text-sm font-bold text-blue-600 uppercase tracking-[0.2em] animate-pulse">

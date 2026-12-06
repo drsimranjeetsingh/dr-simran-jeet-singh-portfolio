@@ -3,6 +3,14 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SmoothScroll from "@/components/SmoothScroll";
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  SITE_NAME,
+  SITE_URL,
+  baseOpenGraph,
+} from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,14 +22,15 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// Each page sets its own canonical URL, openGraph and structured data. Nothing page-specific
+// belongs here, because every page (including /thank-you and 404s) inherits it.
 export const metadata: Metadata = {
-  metadataBase: new URL("https://drsimranjeetsingh.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Dr. Simran Jeet Singh | Aesthetic Dentist in Gandhinagar & Ahmedabad",
-    template: "%s | Dr. Simran Jeet Singh",
+    default: DEFAULT_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "Dr. Simran Jeet Singh, aesthetic dentist at SJ Dental Care, Kudasan, Gandhinagar. Smile design, veneers, whitening and family dental care, open every day.",
+  description: DEFAULT_DESCRIPTION,
   keywords: [
     "Dr. Simran Jeet Singh",
     "SJ Dental Care",
@@ -37,26 +46,16 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Dr. Simran Jeet Singh" }],
   creator: "Dr. Simran Jeet Singh",
-  icons: {
-    icon: "/favicon.ico",
-  },
-  alternates: {
-    canonical: "/",
-  },
+  // Icons come from app/favicon.ico, app/icon.png and app/apple-icon.png (built from the
+  // logo in public/images/logo), which Next.js links automatically.
   openGraph: {
-    type: "website",
-    url: "https://drsimranjeetsingh.com",
-    title: "Dr. Simran Jeet Singh | Aesthetic Dentist in Gandhinagar & Ahmedabad",
-    description:
-      "Smile design, veneers, teeth whitening, and cosmetic dentistry with ethical, evidence-based care.",
-    siteName: "Dr. Simran Jeet Singh",
-    locale: "en_IN",
+    ...baseOpenGraph,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
   },
+  // Title, description and image come from each page's openGraph.
   twitter: {
     card: "summary_large_image",
-    title: "Dr. Simran Jeet Singh | Aesthetic Dentist",
-    description:
-      "Smile design, veneers, teeth whitening, and cosmetic dentistry in Gandhinagar & Ahmedabad.",
   },
   robots: {
     index: true,
@@ -70,9 +69,6 @@ export const metadata: Metadata = {
     },
   },
 };
-
-import SmoothScroll from "@/components/SmoothScroll";
-import { clinicJsonLd, toJsonLdString } from "@/lib/clinic";
 
 export default function RootLayout({
   children,
@@ -89,10 +85,6 @@ export default function RootLayout({
           {children}
           <Footer />
         </SmoothScroll>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: toJsonLdString(clinicJsonLd()) }}
-        />
       </body>
     </html>
   );

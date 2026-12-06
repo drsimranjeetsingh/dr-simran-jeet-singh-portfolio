@@ -12,7 +12,6 @@
   },
   "phone": "+917777941810",
   "phoneDisplay": "+91 77779 41810",
-  "email": "sjsingh201@gmail.com",
   "mapsUrl": "https://share.google/S4LxRmyO4mJ7NBtfX",
   "geo": {
     "latitude": null,
@@ -27,5 +26,30 @@
     }
   ],
   "hoursNote": "On-call emergency services available",
+  "logo": "/images/logo/sj-dental-care-logo.png",
+  "photos": [
+    {
+      "src": "/images/clinic/sj-dental-care-treatment-room.webp",
+      "width": 1280,
+      "height": 960,
+      "caption": "Treatment room",
+      "alt": "Treatment room at SJ Dental Care, Kudasan, Gandhinagar, with a modern dental chair"
+    },
+    {
+      "src": "/images/clinic/sj-dental-care-dental-chair.webp",
+      "width": 1280,
+      "height": 960,
+      "caption": "Dental chair",
+      "alt": "Modern dental chair and equipment at SJ Dental Care, Kudasan"
+    },
+    {
+      "src": "/images/clinic/sj-dental-care-waiting-area.webp",
+      "width": 765,
+      "height": 1020,
+      "caption": "Waiting area",
+      "alt": "Waiting area at SJ Dental Care with a view into the treatment room",
+      "position": "50% 62%"
+    }
+  ],
   "areasServed": ["Gandhinagar", "Ahmedabad"]
 }
