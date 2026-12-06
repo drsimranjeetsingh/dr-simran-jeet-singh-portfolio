@@ -4,7 +4,9 @@ import { useState } from "react";
 import Image from "next/image";
 import Container from "@/components/Container";
 import Section from "@/components/Section";
+import SocialIcon from "@/components/SocialIcon";
 import testimonialsData from "@/content/testimonials.json";
+import { mapsPageUrl } from "@/lib/clinic";
 
 type Testimonial = {
     id: number;
@@ -13,7 +15,21 @@ type Testimonial = {
     image: string;
 };
 
-export default function TestimonialsSection() {
+type TestimonialsSectionProps = {
+    kicker?: string;
+    title?: React.ReactNode;
+    intro?: string;
+};
+
+export default function TestimonialsSection({
+    kicker = "Patient Stories",
+    title = (
+        <>
+            Trusted by <span className="text-blue-600">Happy Smiles</span>
+        </>
+    ),
+    intro = "A glimpse of the experiences shared by patients who trusted Dr. Simran with their smile journey in Gandhinagar and Ahmedabad.",
+}: TestimonialsSectionProps) {
     const [isPaused, setIsPaused] = useState(false);
 
     const items = testimonialsData as Testimonial[];
@@ -106,15 +122,10 @@ export default function TestimonialsSection() {
             <Container>
                 <div className="text-center mb-8 md:mb-16">
                     <p className="text-blue-400 text-sm font-semibold uppercase tracking-wider mb-4">
-                        Patient Stories
+                        {kicker}
                     </p>
-                    <h2 className="text-4xl md:text-5xl font-bold mb-4 text-neutral-900">
-                        Trusted by <span className="text-blue-600">Happy Smiles</span>
-                    </h2>
-                    <p className="text-lg text-neutral-600 max-w-2xl mx-auto">
-                        A glimpse of the experiences shared by patients who trusted Dr. Simran
-                        with their smile journey in Gandhinagar and Ahmedabad.
-                    </p>
+                    <h2 className="text-4xl md:text-5xl font-bold mb-4 text-neutral-900">{title}</h2>
+                    <p className="text-lg text-neutral-600 max-w-2xl mx-auto">{intro}</p>
                 </div>
 
                 {/* Auto-rotating carousel with 2–3 visible flip cards */}
@@ -170,6 +181,20 @@ export default function TestimonialsSection() {
                             ))}
                         </div>
                     </div>
+                </div>
+
+                {/* More reviews on the clinic's Google listing; asking for reviews also helps local ranking */}
+                <div className="text-center">
+                    <a
+                        href={mapsPageUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2.5 rounded-full border border-neutral-200 bg-white px-5 py-2.5 text-sm font-semibold text-neutral-800 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
+                    >
+                        <SocialIcon network="google" className="h-5 w-5" />
+                        Read or write a review on Google
+                        <span aria-hidden="true" className="text-blue-600">→</span>
+                    </a>
                 </div>
             </Container>
         </Section>
