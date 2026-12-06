@@ -15,8 +15,3 @@ export const baseOpenGraph = {
     siteName: SITE_NAME,
     locale: "en_IN",
 } as const;
-
-export const SOCIAL_PROFILES = [
-    "https://www.youtube.com/@drsimranjeetsingh",
-    "https://www.instagram.com/dr.sj_singh/",
-];

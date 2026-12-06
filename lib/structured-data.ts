@@ -3,7 +3,8 @@
 import doctor from "@/content/doctor.json";
 import services from "@/content/services.json";
 import { clinic, displayName, hasGeo } from "@/lib/clinic";
-import { CLINIC_PATH, SITE_NAME, SITE_URL, SOCIAL_PROFILES } from "@/lib/site";
+import { CLINIC_PATH, SITE_NAME, SITE_URL } from "@/lib/site";
+import { profileUrls } from "@/lib/social";
 
 type Node = Record<string, unknown>;
 
@@ -41,7 +42,7 @@ export function doctorNode(): Node {
         url: SITE_URL,
         telephone: doctor.phone,
         email: doctor.email,
-        sameAs: SOCIAL_PROFILES,
+        sameAs: profileUrls("doctor"),
         knowsAbout: ["Smile design", "Cosmetic dentistry", "Veneers", "Teeth whitening"],
         worksFor: { "@id": CLINIC_ID },
     });
@@ -62,6 +63,7 @@ export function clinicNode(): Node {
             : PROFILE_IMAGE,
         logo: clinic.logo ? `${SITE_URL}${clinic.logo}` : undefined,
         telephone: clinic.phone,
+        sameAs: profileUrls("clinic"),
         medicalSpecialty: "https://schema.org/Dentistry",
         address: withoutEmpty({
             "@type": "PostalAddress",

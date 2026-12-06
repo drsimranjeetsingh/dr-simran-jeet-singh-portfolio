@@ -7,7 +7,9 @@ import ClinicGallery from "@/components/clinic/ClinicGallery";
 import ClinicVisit from "@/components/clinic/ClinicVisit";
 import MobileActionBar from "@/components/clinic/MobileActionBar";
 import { Icon, type IconName } from "@/components/clinic/icons";
+import CasesSection from "@/components/sections/CasesSection";
 import ContactSection from "@/components/sections/ContactSection";
+import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import doctor from "@/content/doctor.json";
 import services from "@/content/services.json";
 import faqs from "@/content/clinic-faqs.json";
@@ -24,7 +26,7 @@ import {
 
 const TITLE = `${displayName} | Dentist in ${locality}`;
 const DESCRIPTION =
-    "SJ Dental Care, Kudasan, Gandhinagar: painless dental treatment with advanced technology by Dr. Simran Jeet Singh. Open daily 9 AM–8 PM, emergency care on call.";
+    "SJ Dental Care, Kudasan, Gandhinagar: painless dental treatment with advanced technology by Dr. Simran Jeet Singh. Open daily 9 AM–8 PM, 24/7 emergency care.";
 
 export const metadata: Metadata = {
     title: { absolute: TITLE },
@@ -37,7 +39,7 @@ const breadcrumbLabel = `${displayName}, ${clinic.address.area}`;
 
 const quickFacts: { icon: IconName; label: string }[] = [
     { icon: "calendar", label: hoursText },
-    { icon: "bolt", label: "On-call emergency care" },
+    { icon: "bolt", label: "24/7 emergency care" },
     { icon: "pin", label: locality },
 ];
 
@@ -54,8 +56,8 @@ const reasons: { icon: IconName; title: string; text: string }[] = [
     },
     {
         icon: "bolt",
-        title: "Emergency Care on Call",
-        text: "Severe toothache or a broken tooth? Call the clinic and on-call emergency care is there for you.",
+        title: "24/7 Emergency Care",
+        text: "Severe toothache or a broken tooth? Call the clinic any time, day or night, and emergency care is there for you.",
     },
     {
         icon: "family",
@@ -237,6 +239,25 @@ export default function ClinicPage() {
                 </Container>
             </Section>
 
+            {/* Before and after results */}
+            <CasesSection
+                title={
+                    <>
+                        Successful <span className="text-blue-600">Treatments</span>
+                    </>
+                }
+                intro={`Before and after results from real patients of ${doctor.name}. Drag the slider to compare.`}
+            />
+
+            <TestimonialsSection
+                title={
+                    <>
+                        What Our <span className="text-blue-600">Patients Say</span>
+                    </>
+                }
+                intro={`Experiences shared by patients who trusted ${doctor.name} with their smiles.`}
+            />
+
             {/* The dentist */}
             <Section className="bg-white">
                 <Container>
@@ -271,7 +292,7 @@ export default function ClinicPage() {
                                     More about {doctor.name}
                                     <Icon name="arrowRight" className="h-4 w-4 transition-transform group-hover:translate-x-1" strokeWidth={2} />
                                 </a>
-                                <a href="/#cases" className="group inline-flex items-center gap-2 font-semibold text-blue-600 transition-colors hover:text-blue-700">
+                                <a href="#cases" className="group inline-flex items-center gap-2 font-semibold text-blue-600 transition-colors hover:text-blue-700">
                                     View smile cases
                                     <Icon name="arrowRight" className="h-4 w-4 transition-transform group-hover:translate-x-1" strokeWidth={2} />
                                 </a>

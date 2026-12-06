@@ -113,8 +113,11 @@ export default function ClinicCard({
                             "Call ahead to book your visit"
                         )}
                         {clinic.hoursNote && (
-                            <div className="mt-1.5 flex items-center gap-2 text-[13px] font-normal text-sky-200/90">
-                                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
+                            <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-emerald-400/10 px-3 py-1 text-[13px] font-semibold text-emerald-200 ring-1 ring-inset ring-emerald-400/25">
+                                <span className="relative flex h-2 w-2 shrink-0">
+                                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:hidden" />
+                                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                                </span>
                                 {clinic.hoursNote}
                             </div>
                         )}

@@ -10,20 +10,30 @@ export const metadata = {
         "Explore before and after smile design and cosmetic dentistry cases treated by Dr. Simran Jeet Singh in Gandhinagar and Ahmedabad.",
 };
 
-export default function CasesPage() {
+type CasesSectionProps = {
+    kicker?: string;
+    title?: React.ReactNode;
+    intro?: string;
+};
+
+export default function CasesSection({
+    kicker = "Real Results",
+    title = (
+        <>
+            Before & After <span className="text-blue-600">Gallery</span>
+        </>
+    ),
+    intro = "Real results from real patients. Drag the slider to compare the transformation.",
+}: CasesSectionProps) {
     return (
         <Section id="cases" className="bg-gradient-to-b from-white via-purple-50 to-white py-12 md:py-16">
             <Container>
                 <div className="text-center mb-16">
                     <p className="text-blue-400 text-sm font-semibold uppercase tracking-wider mb-4">
-                        Real Results
+                        {kicker}
                     </p>
-                    <h2 className="text-4xl md:text-5xl font-bold mb-6 text-neutral-900">
-                        Before & After <span className="text-blue-600">Gallery</span>
-                    </h2>
-                    <p className="text-lg text-neutral-600 max-w-2xl mx-auto">
-                        Real results from real patients. Drag the slider to compare the transformation.
-                    </p>
+                    <h2 className="text-4xl md:text-5xl font-bold mb-6 text-neutral-900">{title}</h2>
+                    <p className="text-lg text-neutral-600 max-w-2xl mx-auto">{intro}</p>
                 </div>
 
                 {/* Cases Grid */}
