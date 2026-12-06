@@ -11,7 +11,7 @@ export default function Image() {
         kicker: `Dental Clinic in ${clinic.address.city}`,
         title: displayName,
         subtitle: `Dentist in ${locality}`,
-        points: [hoursText, "On-call emergency care", `Call ${clinic.phoneDisplay}`],
+        points: [hoursText, "24/7 emergency care", `Call ${clinic.phoneDisplay}`],
         footer: `Led by ${doctor.name}  ·  ${clinic.tagline}`,
     });
 }
